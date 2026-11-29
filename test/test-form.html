@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Senior Engineer – Acme Corp</title>
+<style>
+ body{font-family:system-ui;max-width:700px;margin:20px auto;padding:0 16px}
+ .q{margin:14px 0}.q>label,.q>.t{display:block;font-weight:600;margin-bottom:4px}
+ input[type=text],input[type=email],input[type=tel],input[type=date],textarea,select{width:100%;padding:6px}
+ .fancy input{opacity:0;position:absolute}.fancy label{border:1px solid #999;padding:4px 10px;margin-right:6px;display:inline-block}
+ .combo{position:relative}.list{border:1px solid #aaa;background:#fff}
+</style></head>
+<body>
+<main>
+<h1>Senior Software Engineer</h1>
+<p>Acme Corp builds tools for climate scientists. You'll work on our data platform in TypeScript and Python.</p>
+<form>
+ <div class="q"><label for="fn">First Name *</label><input id="fn" type="text" required></div>
+ <div class="q"><label for="ln">Last Name *</label><input id="ln" type="text" required></div>
+ <div class="q"><label for="em">Email *</label><input id="em" type="email" required></div>
+ <div class="q"><input type="tel" placeholder="Phone number"></div>
+ <div class="q"><label>Resume/CV *<input type="file" name="resume"></label></div>
+ <div class="q"><label for="country">Country</label>
+   <select id="country"><option value="">Select...</option><option value="us">United States</option><option value="ca">Canada</option></select></div>
+ <div class="q"><span class="t">Will you now or in the future require sponsorship? *</span>
+   <label><input type="radio" name="spons" value="1"> Yes</label>
+   <label><input type="radio" name="spons" value="0"> No</label></div>
+ <fieldset class="q fancy"><legend>Which languages do you know?</legend>
+   <input type="checkbox" name="lang" id="l1" value="ts"><label for="l1">TypeScript</label>
+   <input type="checkbox" name="lang" id="l2" value="py"><label for="l2">Python</label>
+   <input type="checkbox" name="lang" id="l3" value="go"><label for="l3">Go</label></fieldset>
+ <div class="q"><label for="start">Earliest start date</label><input id="start" type="date"></div>
+ <div class="q"><label for="why">Why do you want to work at Acme? *</label><textarea id="why" maxlength="500"></textarea></div>
+ <div class="q combo"><span class="t" id="hl">How did you hear about us?</span>
+   <input role="combobox" aria-labelledby="hl" aria-controls="hlist" id="hear">
+   <div id="hlist" class="list" role="listbox" hidden></div></div>
+ <div class="q" data-field-path="q1"><fieldset><label for="q1">This position is based onsite in Mountain View, CA. Are you able to work onsite as required?</label>
+   <div><span><input type="radio" style="opacity:0" id="q1-0" name="ashby_q1"></span><label for="q1-0">Yes</label></div>
+   <div><span><input type="radio" style="opacity:0" id="q1-1" name="ashby_q1"></span><label for="q1-1">No</label></div></fieldset></div>
+ <div class="q"><label for="esd">When is the earliest date you can start? *</label><input id="esd" type="text" placeholder="Earliest Start Date"></div>
+ <div class="q"><label><input type="checkbox" id="consent" required> I agree to the privacy policy *</label></div>
+ <div class="q"><label for="pre">Already filled</label><input id="pre" type="text" value="keep me"></div>
+ <button type="submit">Submit</button>
+</form>
+</main>
+<script>
+ // Fake React-select-style combobox: options appear while typing.
+ const opts=['LinkedIn','Company website','Referral','Indeed'];
+ const inp=document.getElementById('hear'), list=document.getElementById('hlist');
+ inp.addEventListener('input',()=>{list.hidden=false;list.innerHTML='';
+   opts.filter(o=>o.toLowerCase().includes(inp.value.toLowerCase().slice(0,3))).forEach(o=>{
+     const d=document.createElement('div');d.setAttribute('role','option');d.textContent=o;
+     d.addEventListener('click',()=>{inp.value=o;inp.dataset.chosen=o;list.hidden=true;});list.appendChild(d);});});
+</script>
+<script src="../content.js"></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Apply – Settings</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="page">
+<header class="top">
+  <img src="icons/icon48.png" alt="" width="36" height="36">
+  <div>
+    <h1>Smart Apply</h1>
+    <p class="muted">Set up once. Then click the extension on any job application and hit <b>Fill</b>.</p>
+  </div>
+</header>
+
+<section class="card">
+  <h2><span class="step">1</span> AI key</h2>
+  <p class="muted">Smart Apply uses Claude to read your resume and answer questions. Get a key at
+    <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.
+    It is stored only in this browser and sent only to Anthropic.</p>
+  <div class="row">
+    <label class="grow">API key
+      <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-…">
+    </label>
+    <label>Model
+      <select id="model">
+        <option value="claude-sonnet-5-5">Sonnet 5.5 — smart &amp; fast (recommended)</option>
+        <option value="claude-opus-5-5">Opus 5.5 — smartest, slower</option>
+        <option value="claude-haiku-5-5">Haiku 5.5 — fastest, cheapest</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="step">2</span> Your resume</h2>
+  <div id="drop" class="drop" tabindex="0">
+    <input id="file" type="file" accept=".pdf,.docx,.txt,.md" hidden>
+    <div id="dropText"><b>Drop your resume here</b> or click to choose<br><span class="muted">PDF, Word (.docx) or text</span></div>
+  </div>
+  <div class="row">
+    <button id="analyze" class="primary">✨ Read my resume with AI</button>
+    <span id="analyzeStatus" class="muted"></span>
+  </div>
+  <details>
+    <summary>Or paste / edit resume text</summary>
+    <textarea id="resumeText" rows="12" placeholder="Paste your resume text here…"></textarea>
+  </details>
+</section>
+
+<section class="card">
+  <h2><span class="step">3</span> Check your details</h2>
+  <p class="muted">Filled in from your resume — fix anything that's off. Blank fields are simply skipped.</p>
+  <div id="profileForm"></div>
+  <p id="historySummary" class="muted"></p>
+</section>
+
+<section class="card">
+  <h2><span class="step">4</span> Anything else the AI should know</h2>
+  <p class="muted">Free-form notes used when answering questions. E.g. "I'm excited about climate tech", "Prefer not to work weekends", "Answer 'LinkedIn' for how did you hear", "I led a team of 6 at Acme".</p>
+  <textarea id="notes" rows="6"></textarea>
+</section>
+
+<section class="card">
+  <h2><span class="step">5</span> Your writing voice</h2>
+  <p class="muted">Paste a few paragraphs <b>you wrote yourself</b>: an old cover letter, a LinkedIn post, a long message to a friend about work. Essay answers will copy how you write, so they don't sound like AI.</p>
+  <textarea id="voiceSample" rows="7"></textarea>
+</section>
+
+<div class="savebar">
+  <span id="saveStatus" class="muted"></span>
+  <button id="save" class="primary">Save</button>
+</div>
+
+<script src="my-defaults.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

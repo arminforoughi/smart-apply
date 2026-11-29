@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Repeating sections test</title>
+<style>body{font-family:system-ui;max-width:700px;margin:20px auto;padding:0 16px}.blk{border:1px solid #ccc;padding:8px;margin:8px 0}label{display:block;margin:4px 0}input{width:100%}</style></head>
+<body>
+<main>
+<section><h2>Work Experience</h2><div id="work"></div><button type="button" id="addWork">Add</button></section>
+<section><h2>Education</h2><div id="edu"></div><button type="button" id="addEdu">Add Another</button></section>
+</main>
+<script>
+ let w = 0, e = 0;
+ function addWork(){ w++; const d=document.createElement('div'); d.className='blk';
+   d.innerHTML=`<h4>Work Experience ${w}</h4><label>Job Title *<input name="title${w}"></label><label>Company *<input name="company${w}"></label><label>From<input name="from${w}" placeholder="MM/YYYY"></label>`;
+   document.getElementById('work').appendChild(d); }
+ function addEdu(){ e++; const d=document.createElement('div'); d.className='blk';
+   d.innerHTML=`<h4>Education ${e}</h4><label>School or University *<input name="school${e}"></label><label>Degree<input name="degree${e}"></label>`;
+   document.getElementById('edu').appendChild(d); }
+ addWork(); addEdu();
+ document.getElementById('addWork').onclick = addWork;
+ document.getElementById('addEdu').onclick = addEdu;
+</script>
+<script src="../content.js"></script>
+</body></html>
